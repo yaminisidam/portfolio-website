@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do Manager</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<h1><body>
+<div class="container">
+
+<h1>📝 My To-Do Manager</h1>
+
+<form method="POST">
+    <input type="text" name="task" placeholder="Enter new task" required>
+    <button type="submit">Add Task</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            {{ task[1] }}
+            <a href="/delete/{{ task[0] }}">❌</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<a class="back" href="/">⬅ Back to Home</a>
+
+</div>
+</body>
